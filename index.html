@@ -1,0 +1,1349 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>The Pizza Place | Bhopal</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+--red:#d62828;
+--cream:#fff5e6;
+--yellow:#ffbe0b;
+--dark:#111111;
+--card:#181818;
+--text:#ffffff;
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:'Poppins',sans-serif;
+background:#0e0e0e;
+color:white;
+overflow-x:hidden;
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+/* NAVBAR */
+
+.navbar{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+z-index:999;
+
+padding:22px 8%;
+
+display:flex;
+justify-content:space-between;
+align-items:center;
+
+background:rgba(0,0,0,.75);
+backdrop-filter:blur(15px);
+}
+
+.logo{
+font-family:'Fredoka',sans-serif;
+font-size:34px;
+font-weight:700;
+color:var(--yellow);
+}
+
+.logo span{
+color:var(--red);
+}
+
+.nav-links{
+display:flex;
+gap:35px;
+}
+
+.nav-links a{
+color:white;
+text-decoration:none;
+font-weight:500;
+}
+
+.nav-links a:hover{
+color:var(--yellow);
+}
+
+/* HERO */
+
+.hero{
+min-height:100vh;
+
+display:grid;
+grid-template-columns:1.1fr .9fr;
+
+align-items:center;
+
+padding:120px 8% 80px;
+}
+
+.hero-left h1{
+
+font-family:'Fredoka',sans-serif;
+
+font-size:90px;
+
+line-height:1;
+
+margin-bottom:20px;
+}
+
+.hero-left h1 span{
+color:var(--yellow);
+}
+
+.hero-left p{
+
+font-size:18px;
+
+line-height:1.9;
+
+color:#d0d0d0;
+
+max-width:650px;
+
+margin-bottom:35px;
+}
+
+.hero-buttons{
+display:flex;
+gap:15px;
+flex-wrap:wrap;
+}
+
+.btn{
+padding:15px 30px;
+border:none;
+border-radius:50px;
+cursor:pointer;
+text-decoration:none;
+font-weight:600;
+}
+
+.btn-primary{
+background:var(--red);
+color:white;
+}
+
+.btn-secondary{
+background:var(--yellow);
+color:black;
+}
+
+/* RIGHT SIDE */
+
+.hero-right{
+position:relative;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+.pizza-circle{
+
+width:520px;
+height:520px;
+
+border-radius:50%;
+
+overflow:hidden;
+
+border:12px solid rgba(255,190,11,.2);
+
+box-shadow:0 0 80px rgba(214,40,40,.3);
+}
+
+.pizza-circle img{
+width:100%;
+height:100%;
+object-fit:cover;
+}
+
+.floating-card{
+
+position:absolute;
+
+background:#181818;
+
+padding:15px 20px;
+
+border-radius:20px;
+
+box-shadow:0 15px 30px rgba(0,0,0,.3);
+
+border:1px solid rgba(255,190,11,.15);
+}
+
+.card1{
+top:60px;
+left:0;
+}
+
+.card2{
+right:0;
+top:120px;
+}
+
+.card3{
+bottom:60px;
+left:20px;
+}
+
+.floating-card h4{
+color:var(--yellow);
+margin-bottom:5px;
+}
+
+/* SECTION */
+
+.section{
+padding:110px 8%;
+}
+
+.section-title{
+text-align:center;
+margin-bottom:70px;
+}
+
+.section-title h2{
+
+font-family:'Fredoka';
+
+font-size:58px;
+}
+
+.section-title span{
+color:var(--yellow);
+}
+
+/* FEATURES */
+
+.features{
+
+display:grid;
+
+grid-template-columns:repeat(4,1fr);
+
+gap:25px;
+}
+
+.feature{
+
+background:#181818;
+
+padding:35px;
+
+border-radius:30px;
+
+text-align:center;
+
+transition:.4s;
+}
+
+.feature:hover{
+transform:translateY(-10px);
+}
+
+.feature-icon{
+font-size:45px;
+margin-bottom:15px;
+}
+
+.feature h3{
+margin-bottom:10px;
+font-family:'Fredoka';
+}
+
+.feature p{
+color:#cfcfcf;
+font-size:14px;
+line-height:1.8;
+}
+
+/* SIGNATURE */
+
+.signature{
+
+margin-top:80px;
+
+display:grid;
+
+grid-template-columns:1fr 1fr;
+
+gap:60px;
+
+align-items:center;
+}
+
+.signature-image{
+
+height:520px;
+
+border-radius:35px;
+
+overflow:hidden;
+}
+
+.signature-image img{
+width:100%;
+height:100%;
+object-fit:cover;
+}
+
+.signature-content h2{
+
+font-family:'Fredoka';
+
+font-size:65px;
+
+line-height:1.1;
+
+margin-bottom:25px;
+}
+
+.signature-content span{
+color:var(--yellow);
+}
+
+.signature-content p{
+
+line-height:2;
+
+color:#d4d4d4;
+
+margin-bottom:25px;
+}
+
+.price-tag{
+
+font-size:55px;
+
+font-weight:700;
+
+color:var(--yellow);
+
+margin-bottom:25px;
+}
+
+/* MOBILE */
+
+@media(max-width:1100px){
+
+.hero{
+grid-template-columns:1fr;
+text-align:center;
+gap:60px;
+}
+
+.features{
+grid-template-columns:repeat(2,1fr);
+}
+
+.signature{
+grid-template-columns:1fr;
+}
+
+.hero-buttons{
+justify-content:center;
+}
+
+.pizza-circle{
+width:420px;
+height:420px;
+}
+
+}
+
+@media(max-width:768px){
+
+.hero-left h1{
+font-size:58px;
+}
+
+.features{
+grid-template-columns:1fr;
+}
+
+.nav-links{
+display:none;
+}
+
+.pizza-circle{
+width:320px;
+height:320px;
+}
+
+.section-title h2{
+font-size:40px;
+}
+
+.signature-content h2{
+font-size:42px;
+}
+
+.floating-card{
+display:none;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<nav class="navbar">
+
+<div class="logo">
+THE <span>PIZZA</span> PLACE
+</div>
+
+<div class="nav-links">
+<a href="#home">Home</a>
+<a href="#special">Specials</a>
+<a href="#menu">Menu</a>
+<a href="#contact">Contact</a>
+</div>
+
+</nav>
+
+<section class="hero" id="home">
+
+<div class="hero-left">
+
+<h1>
+WOOD FIRED
+<span>PIZZA</span>
+EXPERIENCE
+</h1>
+
+<p>
+Fresh dough, premium cheese, rich sauces and perfectly
+baked pizzas crafted for every craving in Bhopal.
+</p>
+
+<div class="hero-buttons">
+
+<a href="#menu" class="btn btn-primary">
+Explore Menu
+</a>
+
+<a href="tel:07828748782" class="btn btn-secondary">
+Call Now
+</a>
+
+</div>
+
+</div>
+
+<div class="hero-right">
+
+<div class="pizza-circle">
+
+<img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?q=80&w=1600">
+
+</div>
+
+<div class="floating-card card1">
+<h4>🔥 Best Seller</h4>
+<p>Margherita Pizza</p>
+</div>
+
+<div class="floating-card card2">
+<h4>🧀 Extra Cheese</h4>
+<p>Cheese Burst</p>
+</div>
+
+<div class="floating-card card3">
+<h4>🍕 Fresh Daily</h4>
+<p>Wood Fired</p>
+</div>
+
+</div>
+
+</section>
+
+<section class="section" id="special">
+
+<div class="section-title">
+
+<h2>
+Why Choose <span>The Pizza Place</span>
+</h2>
+
+</div>
+
+<div class="features">
+
+<div class="feature">
+<div class="feature-icon">🍕</div>
+<h3>Fresh Dough</h3>
+<p>Handcrafted dough prepared fresh every day.</p>
+</div>
+
+<div class="feature">
+<div class="feature-icon">🧀</div>
+<h3>Premium Cheese</h3>
+<p>Rich creamy cheese on every slice.</p>
+</div>
+
+<div class="feature">
+<div class="feature-icon">🔥</div>
+<h3>Stone Baked</h3>
+<p>Perfectly baked for authentic flavor.</p>
+</div>
+
+<div class="feature">
+<div class="feature-icon">🥤</div>
+<h3>Complete Meals</h3>
+<p>Pizza, burgers, pasta, sandwiches and more.</p>
+</div>
+
+</div>
+
+<div class="signature">
+
+<div class="signature-image">
+
+<img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?q=80&w=1600">
+
+</div>
+
+<div class="signature-content">
+
+<h2>
+OUR
+<span>SIGNATURE PIZZA</span>
+</h2>
+
+<p>
+Loaded with premium toppings, rich mozzarella,
+fresh vegetables and authentic Italian flavors.
+A pizza experience you'll never forget.
+</p>
+
+<div class="price-tag">
+Starting ₹99
+</div>
+
+<a href="#menu" class="btn btn-primary">
+View Full Menu
+</a>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- PART 2 STARTS HERE -->
+<section class="section" id="menu">
+
+<div class="section-title">
+<h2>Our <span>Menu</span></h2>
+<p>
+Freshly baked pizzas, burgers, pasta, sandwiches and more.
+</p>
+</div>
+
+<div class="search-box">
+<input
+type="text"
+id="searchInput"
+placeholder="Search pizza, burger, pasta..."
+>
+</div>
+
+<div class="category-tabs">
+
+<button class="tab active" data-filter="all">All</button>
+<button class="tab" data-filter="veg">Veg Pizza</button>
+<button class="tab" data-filter="nonveg">Non Veg Pizza</button>
+<button class="tab" data-filter="burger">Burgers</button>
+<button class="tab" data-filter="pasta">Pasta</button>
+<button class="tab" data-filter="sandwich">Sandwiches</button>
+<button class="tab" data-filter="sides">Sides</button>
+
+</div>
+
+<!-- VEG PIZZA -->
+
+<div class="menu-category">
+
+<h2 class="category-heading">
+🥦 Veg Pizza Collection
+</h2>
+
+<div class="food-grid">
+
+<div class="food-card veg">
+<img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?q=80&w=1600">
+<h3>Margherita Pizza</h3>
+<p>Classic cheese pizza</p>
+<span>₹99</span>
+</div>
+
+<div class="food-card veg">
+<img src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?q=80&w=1600">
+<h3>Farmhouse Pizza</h3>
+<p>Veg loaded delight</p>
+<span>₹199</span>
+</div>
+
+<div class="food-card veg">
+<img src="https://images.unsplash.com/photo-1594007654729-407eedc4be65?q=80&w=1600">
+<h3>Paneer Tikka Pizza</h3>
+<p>Paneer & cheese overload</p>
+<span>₹179</span>
+</div>
+
+<div class="food-card veg">
+<img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?q=80&w=1600">
+<h3>Cheese Corn Pizza</h3>
+<p>Sweet corn & mozzarella</p>
+<span>₹129</span>
+</div>
+
+</div>
+
+</div>
+
+<!-- NON VEG -->
+
+<div class="menu-category">
+
+<h2 class="category-heading">
+🍗 Non Veg Pizza Collection
+</h2>
+
+<div class="food-grid">
+
+<div class="food-card nonveg">
+<img src="https://images.unsplash.com/photo-1534308983496-4fabb1a015ee?q=80&w=1600">
+<h3>Chicken Tikka Pizza</h3>
+<p>Chicken tikka topping</p>
+<span>₹199</span>
+</div>
+
+<div class="food-card nonveg">
+<img src="https://images.unsplash.com/photo-1565299507177-b0ac66763828?q=80&w=1600">
+<h3>BBQ Chicken Pizza</h3>
+<p>Smoky barbecue flavor</p>
+<span>₹239</span>
+</div>
+
+<div class="food-card nonveg">
+<img src="https://images.unsplash.com/photo-1604382355076-af4b0eb60143?q=80&w=1600">
+<h3>Chicken Dominator</h3>
+<p>Loaded chicken pizza</p>
+<span>₹249</span>
+</div>
+
+<div class="food-card nonveg">
+<img src="https://images.unsplash.com/photo-1628840042765-356cda07504e?q=80&w=1600">
+<h3>Tandoori Chicken Pizza</h3>
+<p>Indian tandoori flavor</p>
+<span>₹219</span>
+</div>
+
+</div>
+
+</div>
+
+<!-- BURGERS -->
+
+<div class="menu-category">
+
+<h2 class="category-heading">
+🍔 Burgers
+</h2>
+
+<div class="food-grid">
+
+<div class="food-card burger">
+<img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?q=80&w=1600">
+<h3>Veg Cheese Burger</h3>
+<p>Fresh veggie burger</p>
+<span>₹89</span>
+</div>
+
+<div class="food-card burger">
+<img src="https://images.unsplash.com/photo-1550547660-d9450f859349?q=80&w=1600">
+<h3>Chicken Burger</h3>
+<p>Juicy chicken patty</p>
+<span>₹119</span>
+</div>
+
+<div class="food-card burger">
+<img src="https://images.unsplash.com/photo-1586190848861-99aa4a171e90?q=80&w=1600">
+<h3>Crispy Chicken Burger</h3>
+<p>Crunchy & cheesy</p>
+<span>₹149</span>
+</div>
+
+</div>
+
+</div>
+
+<!-- PASTA -->
+
+<div class="menu-category">
+
+<h2 class="category-heading">
+🍝 Pasta
+</h2>
+
+<div class="food-grid">
+
+<div class="food-card pasta">
+<img src="https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?q=80&w=1600">
+<h3>White Sauce Pasta</h3>
+<p>Creamy & cheesy</p>
+<span>₹149</span>
+</div>
+
+<div class="food-card pasta">
+<img src="https://images.unsplash.com/photo-1551183053-bf91a1d81141?q=80&w=1600">
+<h3>Red Sauce Pasta</h3>
+<p>Italian tomato sauce</p>
+<span>₹149</span>
+</div>
+
+<div class="food-card pasta">
+<img src="https://images.unsplash.com/photo-1473093295043-cdd812d0e601?q=80&w=1600">
+<h3>Chicken Pasta</h3>
+<p>Loaded with chicken</p>
+<span>₹199</span>
+</div>
+
+</div>
+
+</div>
+
+<!-- SANDWICHES -->
+
+<div class="menu-category">
+
+<h2 class="category-heading">
+🥪 Sandwiches
+</h2>
+
+<div class="food-grid">
+
+<div class="food-card sandwich">
+<img src="https://images.unsplash.com/photo-1528735602780-2552fd46c7af?q=80&w=1600">
+<h3>Veg Grilled Sandwich</h3>
+<span>₹89</span>
+</div>
+
+<div class="food-card sandwich">
+<img src="https://images.unsplash.com/photo-1509722747041-616f39b57569?q=80&w=1600">
+<h3>Paneer Sandwich</h3>
+<span>₹119</span>
+</div>
+
+<div class="food-card sandwich">
+<img src="https://images.unsplash.com/photo-1482049016688-2d3e1b311543?q=80&w=1600">
+<h3>Chicken Sandwich</h3>
+<span>₹139</span>
+</div>
+
+</div>
+
+</div>
+
+<!-- SIDES -->
+
+<div class="menu-category">
+
+<h2 class="category-heading">
+🧀 Garlic Bread & Sides
+</h2>
+
+<div class="food-grid">
+
+<div class="food-card sides">
+<img src="https://images.unsplash.com/photo-1514326640560-7d063ef2aed5?w=1200&auto=format&fit=crop">
+<h3>Garlic Bread</h3>
+<span>₹79</span>
+</div>
+
+<div class="food-card sides">
+<img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?q=80&w=1600">
+<h3>Cheese Garlic Bread</h3>
+<span>₹99</span>
+</div>
+
+<div class="food-card sides">
+<img src="https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?q=80&w=1600">
+<h3>Peri Peri Fries</h3>
+<span>₹129</span>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<style>
+
+.search-box{
+max-width:700px;
+margin:auto;
+margin-bottom:35px;
+}
+
+.search-box input{
+width:100%;
+padding:18px;
+background:#181818;
+border:none;
+border-radius:50px;
+color:white;
+font-size:16px;
+outline:none;
+}
+
+.category-tabs{
+display:flex;
+justify-content:center;
+gap:12px;
+flex-wrap:wrap;
+margin-bottom:60px;
+}
+
+.tab{
+padding:12px 22px;
+border:none;
+border-radius:50px;
+background:#181818;
+color:white;
+cursor:pointer;
+font-weight:600;
+}
+
+.tab.active{
+background:var(--red);
+}
+
+.menu-category{
+margin-bottom:80px;
+}
+
+.category-heading{
+font-family:'Fredoka';
+font-size:40px;
+margin-bottom:30px;
+color:var(--yellow);
+}
+
+.food-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:25px;
+}
+
+.food-card{
+background:#181818;
+border-radius:25px;
+overflow:hidden;
+transition:.4s;
+}
+
+.food-card:hover{
+transform:translateY(-10px);
+}
+
+.food-card img{
+width:100%;
+height:240px;
+object-fit:cover;
+}
+
+.food-card h3{
+padding:18px 18px 5px;
+}
+
+.food-card p{
+padding:0 18px;
+color:#ccc;
+}
+
+.food-card span{
+display:block;
+padding:18px;
+font-size:24px;
+font-weight:700;
+color:var(--yellow);
+}
+
+</style>
+
+<!-- PART 3 STARTS HERE -->
+<section class="section" id="contact">
+
+<div class="section-title">
+<h2>Visit <span>The Pizza Place</span></h2>
+<p>
+Freshly Baked Happiness in Every Slice 🍕
+</p>
+</div>
+
+<div class="contact-layout">
+
+<div class="contact-info">
+
+<div class="info-box">
+
+<div class="info-icon">📍</div>
+
+<div>
+<h3>Address</h3>
+
+<p>
+Sahu Market 2,<br>
+In Front Of Sai Baba Mandir,<br>
+Priyanka Nagar, Lalita Nagar,<br>
+Kolar Road, Bhopal,<br>
+Madhya Pradesh 462042
+</p>
+
+</div>
+
+</div>
+
+<div class="info-box">
+
+<div class="info-icon">📞</div>
+
+<div>
+<h3>Phone</h3>
+<p>07828748782</p>
+</div>
+
+</div>
+
+<div class="info-box">
+
+<div class="info-icon">🕒</div>
+
+<div>
+<h3>Opening Hours</h3>
+<p>11:00 AM - 11:00 PM</p>
+</div>
+
+</div>
+
+</div>
+
+<div class="map-card">
+
+<iframe
+src="https://maps.google.com/maps?q=Kolar%20Road%20Bhopal&t=&z=15&ie=UTF8&iwloc=&output=embed"
+loading="lazy"
+allowfullscreen>
+</iframe>
+
+</div>
+
+</div>
+
+</section>
+
+<footer>
+
+<div class="footer-logo">
+🍕 THE PIZZA PLACE
+</div>
+
+<p>
+Fresh Pizza • Burgers • Pasta • Sandwiches • Sides
+</p>
+
+<div class="footer-links">
+
+<a href="#home">Home</a>
+<a href="#special">Special</a>
+<a href="#menu">Menu</a>
+<a href="#contact">Contact</a>
+
+</div>
+
+<div class="copyright">
+© 2025 The Pizza Place • All Rights Reserved
+</div>
+
+</footer>
+
+<!-- FLOATING CALL -->
+
+<a
+href="tel:07828748782"
+class="floating-call">
+
+📞
+
+</a>
+
+<!-- FLOATING WHATSAPP -->
+
+<a
+href="https://wa.me/917828748782?text=Hi%20The%20Pizza%20Place%2C%20I%20want%20to%20place%20an%20order."
+target="_blank"
+class="floating-whatsapp">
+
+💬
+
+</a>
+
+<style>
+
+/* CONTACT */
+
+.contact-layout{
+
+display:grid;
+
+grid-template-columns:1fr 1.2fr;
+
+gap:40px;
+
+align-items:center;
+}
+
+.contact-info{
+display:flex;
+flex-direction:column;
+gap:20px;
+}
+
+.info-box{
+
+background:#181818;
+
+padding:25px;
+
+border-radius:25px;
+
+display:flex;
+
+gap:20px;
+
+align-items:flex-start;
+
+transition:.4s;
+}
+
+.info-box:hover{
+transform:translateY(-8px);
+}
+
+.info-icon{
+font-size:35px;
+}
+
+.info-box h3{
+margin-bottom:8px;
+color:var(--yellow);
+}
+
+.info-box p{
+line-height:1.8;
+color:#ccc;
+}
+
+.map-card{
+height:500px;
+overflow:hidden;
+border-radius:30px;
+}
+
+.map-card iframe{
+width:100%;
+height:100%;
+border:none;
+}
+
+/* FOOTER */
+
+footer{
+
+padding:80px 8%;
+
+text-align:center;
+
+background:#0a0a0a;
+
+margin-top:100px;
+}
+
+.footer-logo{
+
+font-family:'Fredoka';
+
+font-size:42px;
+
+color:var(--yellow);
+
+margin-bottom:20px;
+}
+
+footer p{
+color:#bdbdbd;
+}
+
+.footer-links{
+
+display:flex;
+
+justify-content:center;
+
+gap:30px;
+
+margin:35px 0;
+}
+
+.footer-links a{
+text-decoration:none;
+color:white;
+}
+
+.footer-links a:hover{
+color:var(--yellow);
+}
+
+.copyright{
+color:#777;
+}
+
+/* FLOATING BUTTONS */
+
+.floating-call{
+
+position:fixed;
+
+right:25px;
+
+bottom:25px;
+
+width:70px;
+
+height:70px;
+
+border-radius:50%;
+
+background:var(--red);
+
+display:flex;
+
+align-items:center;
+
+justify-content:center;
+
+font-size:28px;
+
+text-decoration:none;
+
+z-index:999;
+
+box-shadow:0 15px 35px rgba(214,40,40,.4);
+}
+
+.floating-whatsapp{
+
+position:fixed;
+
+right:25px;
+
+bottom:110px;
+
+width:70px;
+
+height:70px;
+
+border-radius:50%;
+
+background:#25D366;
+
+display:flex;
+
+align-items:center;
+
+justify-content:center;
+
+font-size:28px;
+
+text-decoration:none;
+
+z-index:999;
+
+box-shadow:0 15px 35px rgba(37,211,102,.4);
+}
+
+/* MOBILE */
+
+@media(max-width:900px){
+
+.contact-layout{
+grid-template-columns:1fr;
+}
+
+.footer-links{
+flex-wrap:wrap;
+}
+
+}
+
+</style>
+
+<script>
+
+/* SEARCH */
+
+const searchInput =
+document.getElementById("searchInput");
+
+if(searchInput){
+
+searchInput.addEventListener("keyup",()=>{
+
+let value =
+searchInput.value.toLowerCase();
+
+document
+.querySelectorAll(".food-card")
+.forEach(card=>{
+
+let text =
+card.innerText.toLowerCase();
+
+if(text.includes(value)){
+
+card.style.display="block";
+
+}else{
+
+card.style.display="none";
+
+}
+
+});
+
+});
+
+}
+
+/* FILTER */
+
+const tabs =
+document.querySelectorAll(".tab");
+
+const cards =
+document.querySelectorAll(".food-card");
+
+tabs.forEach(tab=>{
+
+tab.addEventListener("click",()=>{
+
+tabs.forEach(btn=>
+btn.classList.remove("active")
+);
+
+tab.classList.add("active");
+
+let filter =
+tab.dataset.filter;
+
+cards.forEach(card=>{
+
+if(filter==="all"){
+
+card.style.display="block";
+
+}
+else{
+
+if(card.classList.contains(filter)){
+
+card.style.display="block";
+
+}
+else{
+
+card.style.display="none";
+
+}
+
+}
+
+});
+
+});
+
+});
+
+/* SCROLL REVEAL */
+
+const observer =
+new IntersectionObserver(
+
+(entries)=>{
+
+entries.forEach(entry=>{
+
+if(entry.isIntersecting){
+
+entry.target.style.opacity="1";
+entry.target.style.transform="translateY(0)";
+
+}
+
+});
+
+},
+
+{
+threshold:.15
+}
+
+);
+
+document
+.querySelectorAll(
+'.food-card,.feature,.info-box'
+)
+.forEach(el=>{
+
+el.style.opacity='0';
+el.style.transform='translateY(60px)';
+el.style.transition='.8s ease';
+
+observer.observe(el);
+
+});
+
+</script>
+
+</body>
+</html>
